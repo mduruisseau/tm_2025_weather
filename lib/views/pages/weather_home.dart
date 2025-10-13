@@ -102,7 +102,10 @@ class _MainAppState extends State<WeatherHome> {
       child = Column(
         children: [
           WeatherCurrentInfo(currentWeather: weatherData!.current),
-          const SizedBox(height: 16),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: const Divider(),
+          ),
           Expanded(
             child: ListView.builder(
               itemBuilder: (context, index) {

@@ -4,7 +4,7 @@ part 'weather_daily.g.dart';
 
 @JsonSerializable()
 class WeatherDaily {
-  final List<String> time;
+  final List<DateTime> time;
 
   @JsonKey(name: 'weather_code')
   final List<double> weatherCode;

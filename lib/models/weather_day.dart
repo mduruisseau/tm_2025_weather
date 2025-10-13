@@ -1,5 +1,7 @@
+import 'package:tm_2025_weather/models/weather_hour.dart';
+
 class WeatherDay {
-  final String time;
+  final DateTime time;
   final double weatherCode;
   final double temperature2mMax;
   final double temperature2mMin;
@@ -22,6 +24,8 @@ class WeatherDay {
   final int windDirection10mDominant;
   final double shortwaveRadiationSum;
   final double et0FaoEvapotranspiration;
+
+  final List<WeatherHour> hours;
 
   WeatherDay({
     required this.time,
@@ -47,5 +51,6 @@ class WeatherDay {
     required this.windDirection10mDominant,
     required this.shortwaveRadiationSum,
     required this.et0FaoEvapotranspiration,
+    required this.hours,
   });
 }
