@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:tm_2025_weather/cubit/weather_cubit.dart';
 import 'package:tm_2025_weather/views/pages/weather_home.dart';
 
 void main() async {
@@ -15,7 +17,10 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: WeatherHome(),
+      home: BlocProvider(
+        create: (context) => WeatherCubit(),
+        child: WeatherHome(),
+      ),
       theme: ThemeData.from(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.orange),
       ),

@@ -117,6 +117,8 @@ class WeatherService {
       },
     );
 
+    await Future.delayed(const Duration(seconds: 4));
+
     final response = await http.get(uri);
 
     if (response.statusCode == 200) {

@@ -1,0 +1,47 @@
+import 'package:bloc/bloc.dart';
+import 'package:equatable/equatable.dart';
+import 'package:tm_2025_weather/models/weather_data.dart';
+import 'package:tm_2025_weather/services/weather_service.dart';
+
+part 'weather_state.dart';
+
+class WeatherCubit extends Cubit<WeatherState> {
+  WeatherCubit() : super(WeatherInitial());
+
+  void fetchWeather({
+    required String latString,
+    required String lngString,
+  }) async {
+    emit(WeatherLoading(progress: 0));
+    await Future.delayed(const Duration(seconds: 2));
+
+    try {
+      double lat = double.parse(latString);
+      emit(WeatherLoading(progress: 33));
+      await Future.delayed(const Duration(seconds: 2));
+
+      double lng = double.parse(lngString);
+      emit(WeatherLoading(progress: 66));
+      await Future.delayed(const Duration(seconds: 2));
+
+      final data = await WeatherService().fetchWeather(lat: lat, lng: lng);
+
+      emit(WeatherLoading(progress: 99));
+      await Future.delayed(const Duration(seconds: 2));
+
+      emit(WeatherLoaded(weatherData: data));
+    } catch (e) {
+      emit(WeatherError(message: e.toString()));
+    }
+  }
+
+  void reset() {
+    emit(WeatherInitial());
+  }
+
+  @override
+  void onChange(Change<WeatherState> change) {
+    super.onChange(change);
+    print(change);
+  }
+}
