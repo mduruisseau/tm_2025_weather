@@ -130,12 +130,22 @@ class _MainAppState extends State<WeatherHome> {
                     child: ListView.builder(
                       itemBuilder: (context, index) {
                         final weatherDay = weatherData.getDayByIndex(index);
-                        return WeatherDayInfo(weatherDay: weatherDay);
+                        return WeatherDayInfo(
+                          weatherData: weatherData,
+                          weatherDay: weatherDay,
+                        );
                       },
                       itemCount: weatherData.daily.time.length,
                     ),
                   ),
-                  IconButton(onPressed: reset, icon: Icon(Icons.close)),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: ElevatedButton.icon(
+                      onPressed: reset,
+                      icon: Icon(Icons.close),
+                      label: Text('Retour'),
+                    ),
+                  ),
                 ],
               );
             } else if (state is WeatherError) {

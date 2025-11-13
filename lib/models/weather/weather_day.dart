@@ -1,4 +1,4 @@
-import 'package:tm_2025_weather/models/weather_hour.dart';
+import 'package:tm_2025_weather/models/weather/weather_hour.dart';
 
 class WeatherDay {
   final DateTime time;

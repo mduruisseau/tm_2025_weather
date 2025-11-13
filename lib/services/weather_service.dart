@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:tm_2025_weather/models/weather_data.dart';
+import 'package:tm_2025_weather/models/weather/weather_data.dart';
 
 class WeatherService {
   static final WeatherService _instance = WeatherService._internal();
@@ -116,8 +116,6 @@ class WeatherService {
         ],
       },
     );
-
-    await Future.delayed(const Duration(seconds: 4));
 
     final response = await http.get(uri);
 

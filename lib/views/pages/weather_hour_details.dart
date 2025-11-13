@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:tm_2025_weather/models/weather_hour.dart';
+import 'package:tm_2025_weather/models/weather/weather_hour.dart';
 import 'package:tm_2025_weather/views/widgets/weather_image.dart';
 
 class WeatherHourDetail extends StatelessWidget {

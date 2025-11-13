@@ -1,5 +1,5 @@
-import 'package:tm_2025_weather/models/weather_hour.dart';
-import 'package:tm_2025_weather/models/weather_hourly.dart';
+import 'package:tm_2025_weather/models/weather/weather_hour.dart';
+import 'package:tm_2025_weather/models/weather/weather_hourly.dart';
 
 extension WeatherHourlyConverter on WeatherHourly {
   List<WeatherHour> toWeatherHourList() {

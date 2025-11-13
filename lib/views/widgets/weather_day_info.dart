@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:tm_2025_weather/models/weather_day.dart';
+import 'package:tm_2025_weather/models/weather/weather_data.dart';
+import 'package:tm_2025_weather/models/weather/weather_day.dart';
 import 'package:tm_2025_weather/views/pages/weather_day_details.dart';
 import 'package:tm_2025_weather/views/widgets/weather_image.dart';
 
 class WeatherDayInfo extends StatelessWidget {
-  const WeatherDayInfo({super.key, required this.weatherDay});
+  const WeatherDayInfo({
+    super.key,
+    required this.weatherData,
+    required this.weatherDay,
+  });
 
+  final WeatherData weatherData;
   final WeatherDay weatherDay;
 
   @override
@@ -35,8 +41,10 @@ class WeatherDayInfo extends StatelessWidget {
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
-                  builder: (context) =>
-                      WeatherDayDetailWidget(weatherDay: weatherDay),
+                  builder: (context) => WeatherDayDetailWidget(
+                    weatherData: weatherData,
+                    weatherDay: weatherDay,
+                  ),
                 ),
               );
             },

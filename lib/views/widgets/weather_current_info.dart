@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tm_2025_weather/models/weather_current.dart';
+import 'package:tm_2025_weather/models/weather/weather_current.dart';
 import 'package:tm_2025_weather/views/widgets/weather_image.dart';
 
 class WeatherCurrentInfo extends StatelessWidget {

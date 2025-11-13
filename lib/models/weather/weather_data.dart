@@ -1,10 +1,10 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:tm_2025_weather/models/weather_current.dart';
-import 'package:tm_2025_weather/models/weather_daily.dart';
-import 'package:tm_2025_weather/models/weather_day.dart';
-import 'package:tm_2025_weather/models/weather_hour.dart';
-import 'package:tm_2025_weather/models/weather_hourly.dart';
-import 'package:tm_2025_weather/models/weather_hourly_converter.dart';
+import 'package:tm_2025_weather/models/weather/weather_current.dart';
+import 'package:tm_2025_weather/models/weather/weather_daily.dart';
+import 'package:tm_2025_weather/models/weather/weather_day.dart';
+import 'package:tm_2025_weather/models/weather/weather_hour.dart';
+import 'package:tm_2025_weather/models/weather/weather_hourly.dart';
+import 'package:tm_2025_weather/models/weather/weather_hourly_converter.dart';
 
 part 'weather_data.g.dart';
 

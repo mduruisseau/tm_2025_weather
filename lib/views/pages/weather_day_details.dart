@@ -1,13 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
-import 'package:tm_2025_weather/models/weather_day.dart';
-import 'package:tm_2025_weather/models/weather_hour.dart';
+import 'package:tm_2025_weather/cubit/air_quality_cubit.dart';
+import 'package:tm_2025_weather/models/weather/weather_data.dart';
+import 'package:tm_2025_weather/models/weather/weather_day.dart';
+import 'package:tm_2025_weather/models/weather/weather_hour.dart';
+import 'package:tm_2025_weather/views/widgets/air_quality_hour_info.dart';
 import 'package:tm_2025_weather/views/widgets/weather_hour_info.dart';
 import 'package:tm_2025_weather/views/widgets/weather_image.dart';
 
 class WeatherDayDetailWidget extends StatelessWidget {
-  const WeatherDayDetailWidget({super.key, required this.weatherDay});
+  const WeatherDayDetailWidget({
+    super.key,
+    required this.weatherData,
+    required this.weatherDay,
+  });
 
+  final WeatherData weatherData;
   final WeatherDay weatherDay;
 
   @override
@@ -20,97 +29,106 @@ class WeatherDayDetailWidget extends StatelessWidget {
         backgroundColor: Theme.of(context).colorScheme.primary,
         foregroundColor: Theme.of(context).colorScheme.onPrimary,
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            _MainInfoSection(weatherDay: weatherDay),
-            const SizedBox(height: 24),
-            _HourlyForecastSection(hours: weatherDay.hours),
-            _DetailCard(
-              title: "Températures",
-              children: [
-                _InfoTile(
-                  icon: Icons.thermostat,
-                  label: "Min / Max",
-                  value:
-                      "${weatherDay.temperature2mMin.round()}° / ${weatherDay.temperature2mMax.round()}°C",
-                ),
-                _InfoTile(
-                  icon: Icons.person_outline,
-                  label: "Ressenti Min / Max",
-                  value:
-                      "${weatherDay.apparentTemperatureMin.round()}° / ${weatherDay.apparentTemperatureMax.round()}°C",
-                ),
-              ],
-            ),
-            _DetailCard(
-              title: "Précipitations",
-              children: [
-                _InfoTile(
-                  icon: Icons.umbrella_outlined,
-                  label: "Probabilité max",
-                  value: "${weatherDay.precipitationProbabilityMax}%",
-                ),
-                _InfoTile(
-                  icon: Icons.water_drop_outlined,
-                  label: "Cumul total",
-                  value: "${weatherDay.precipitationSum} mm",
-                ),
-                _InfoTile(
-                  icon: Icons.timer_outlined,
-                  label: "Heures de pluie",
-                  value: "${weatherDay.precipitationHours} h",
-                ),
-              ],
-            ),
-            _DetailCard(
-              title: "Soleil & UV",
-              children: [
-                _InfoTile(
-                  icon: Icons.wb_sunny_outlined,
-                  label: "Lever",
-                  value: DateFormat.Hm('fr_FR').format(weatherDay.sunrise),
-                ),
-                _InfoTile(
-                  icon: Icons.nightlight_round,
-                  label: "Coucher",
-                  value: DateFormat.Hm('fr_FR').format(weatherDay.sunset),
-                ),
-                _InfoTile(
-                  icon: Icons.timer,
-                  label: "Durée du jour",
-                  value:
-                      "${(weatherDay.daylightDuration / 3600).toStringAsFixed(1)} h",
-                ),
-                _InfoTile(
-                  icon: Icons.flare_outlined,
-                  label: "Indice UV Max",
-                  value: "${weatherDay.uvIndexMax.round()}",
-                ),
-              ],
-            ),
-            _DetailCard(
-              title: "Vent",
-              children: [
-                _InfoTile(
-                  icon: Icons.air,
-                  label: "Vitesse max",
-                  value: "${weatherDay.windSpeed10mMax.round()} km/h",
-                ),
-                _InfoTile(
-                  icon: Icons.waves,
-                  label: "Rafales max",
-                  value: "${weatherDay.windGusts10mMax.round()} km/h",
-                ),
-                _InfoTile(
-                  icon: Icons.explore_outlined,
-                  label: "Direction",
-                  value: "${weatherDay.windDirection10mDominant}°",
-                ),
-              ],
-            ),
-          ],
+      body: BlocProvider(
+        create: (context) => AirQualityCubit()
+          ..fetchAirQuality(
+            lat: weatherData.latitude,
+            lng: weatherData.longitude,
+            day: DateFormat('yyyy-MM-dd').format(weatherDay.time),
+          ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            children: [
+              _MainInfoSection(weatherDay: weatherDay),
+              const SizedBox(height: 24),
+              _HourlyForecastSection(hours: weatherDay.hours),
+              _AirQualitySection(),
+              _DetailCard(
+                title: "Températures",
+                children: [
+                  _InfoTile(
+                    icon: Icons.thermostat,
+                    label: "Min / Max",
+                    value:
+                        "${weatherDay.temperature2mMin.round()}° / ${weatherDay.temperature2mMax.round()}°C",
+                  ),
+                  _InfoTile(
+                    icon: Icons.person_outline,
+                    label: "Ressenti Min / Max",
+                    value:
+                        "${weatherDay.apparentTemperatureMin.round()}° / ${weatherDay.apparentTemperatureMax.round()}°C",
+                  ),
+                ],
+              ),
+              _DetailCard(
+                title: "Précipitations",
+                children: [
+                  _InfoTile(
+                    icon: Icons.umbrella_outlined,
+                    label: "Probabilité max",
+                    value: "${weatherDay.precipitationProbabilityMax}%",
+                  ),
+                  _InfoTile(
+                    icon: Icons.water_drop_outlined,
+                    label: "Cumul total",
+                    value: "${weatherDay.precipitationSum} mm",
+                  ),
+                  _InfoTile(
+                    icon: Icons.timer_outlined,
+                    label: "Heures de pluie",
+                    value: "${weatherDay.precipitationHours} h",
+                  ),
+                ],
+              ),
+              _DetailCard(
+                title: "Soleil & UV",
+                children: [
+                  _InfoTile(
+                    icon: Icons.wb_sunny_outlined,
+                    label: "Lever",
+                    value: DateFormat.Hm('fr_FR').format(weatherDay.sunrise),
+                  ),
+                  _InfoTile(
+                    icon: Icons.nightlight_round,
+                    label: "Coucher",
+                    value: DateFormat.Hm('fr_FR').format(weatherDay.sunset),
+                  ),
+                  _InfoTile(
+                    icon: Icons.timer,
+                    label: "Durée du jour",
+                    value:
+                        "${(weatherDay.daylightDuration / 3600).toStringAsFixed(1)} h",
+                  ),
+                  _InfoTile(
+                    icon: Icons.flare_outlined,
+                    label: "Indice UV Max",
+                    value: "${weatherDay.uvIndexMax.round()}",
+                  ),
+                ],
+              ),
+              _DetailCard(
+                title: "Vent",
+                children: [
+                  _InfoTile(
+                    icon: Icons.air,
+                    label: "Vitesse max",
+                    value: "${weatherDay.windSpeed10mMax.round()} km/h",
+                  ),
+                  _InfoTile(
+                    icon: Icons.waves,
+                    label: "Rafales max",
+                    value: "${weatherDay.windGusts10mMax.round()} km/h",
+                  ),
+                  _InfoTile(
+                    icon: Icons.explore_outlined,
+                    label: "Direction",
+                    value: "${weatherDay.windDirection10mDominant}°",
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -250,6 +268,59 @@ class _HourlyForecastSection extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _AirQualitySection extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<AirQualityCubit, AirQualityState>(
+      builder: (context, state) {
+        if (state is AirQualityLoading) {
+          return const _DetailCard(
+            title: "Qualité de l'air",
+            children: [Center(child: CircularProgressIndicator())],
+          );
+        }
+        if (state is AirQualityError) {
+          return _DetailCard(
+            title: "Qualité de l'air",
+            children: [
+              Text(
+                state.message,
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyLarge!.copyWith(color: Colors.red),
+              ),
+            ],
+          );
+        }
+        if (state is AirQualityLoaded) {
+          final hours = state.airQualityData.hourly.toAirQualityHourList();
+
+          return _DetailCard(
+            title: "Qualité de l'air",
+            children: [
+              SizedBox(
+                height: 140,
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: hours.length,
+                  itemBuilder: (context, index) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: AirQualityHourInfo(hour: hours[index]),
+                    );
+                  },
+                ),
+              ),
+            ],
+          );
+        }
+
+        return const SizedBox.shrink();
+      },
     );
   }
 }

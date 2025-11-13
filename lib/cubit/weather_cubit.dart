@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:tm_2025_weather/models/weather_data.dart';
+import 'package:tm_2025_weather/models/weather/weather_data.dart';
 import 'package:tm_2025_weather/services/weather_service.dart';
 
 part 'weather_state.dart';
@@ -18,16 +18,15 @@ class WeatherCubit extends Cubit<WeatherState> {
     try {
       double lat = double.parse(latString);
       emit(WeatherLoading(progress: 33));
-      await Future.delayed(const Duration(seconds: 2));
+      await Future.delayed(const Duration(seconds: 1));
 
       double lng = double.parse(lngString);
       emit(WeatherLoading(progress: 66));
-      await Future.delayed(const Duration(seconds: 2));
+      await Future.delayed(const Duration(seconds: 1));
 
       final data = await WeatherService().fetchWeather(lat: lat, lng: lng);
-
       emit(WeatherLoading(progress: 99));
-      await Future.delayed(const Duration(seconds: 2));
+      await Future.delayed(const Duration(seconds: 1));
 
       emit(WeatherLoaded(weatherData: data));
     } catch (e) {
