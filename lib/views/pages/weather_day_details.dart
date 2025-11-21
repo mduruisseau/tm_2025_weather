@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_it/get_it.dart';
 import 'package:intl/intl.dart';
 import 'package:tm_2025_weather/cubit/air_quality_cubit.dart';
 import 'package:tm_2025_weather/models/weather/weather_data.dart';
@@ -22,6 +23,7 @@ class WeatherDayDetailWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final formattedDate = DateFormat.MMMMEEEEd('fr_FR').format(weatherDay.time);
+    final airQualityCubit = GetIt.instance<AirQualityCubit>();
 
     return Scaffold(
       appBar: AppBar(
@@ -29,8 +31,8 @@ class WeatherDayDetailWidget extends StatelessWidget {
         backgroundColor: Theme.of(context).colorScheme.primary,
         foregroundColor: Theme.of(context).colorScheme.onPrimary,
       ),
-      body: BlocProvider(
-        create: (context) => AirQualityCubit()
+      body: BlocProvider.value(
+        value: airQualityCubit
           ..fetchAirQuality(
             lat: weatherData.latitude,
             lng: weatherData.longitude,

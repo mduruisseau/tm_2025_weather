@@ -1,16 +1,18 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:get_it/get_it.dart';
+import 'package:injectable/injectable.dart';
 import 'package:tm_2025_weather/models/air_quality/air_quality_data.dart';
 import 'package:tm_2025_weather/services/air_quality_service.dart';
 
 part 'air_quality_state.dart';
 
+@singleton
 class AirQualityCubit extends Cubit<AirQualityState> {
-  final AirQualityService _airQualityService;
+  final AirQualityService airQualityService;
 
-  AirQualityCubit({AirQualityService? airQualityService})
-    : _airQualityService = airQualityService ?? AirQualityService(),
-      super(AirQualityInitial());
+  AirQualityCubit({required this.airQualityService})
+    : super(AirQualityInitial());
 
   void fetchAirQuality({
     required double lat,
@@ -22,7 +24,7 @@ class AirQualityCubit extends Cubit<AirQualityState> {
     await Future.delayed(const Duration(seconds: 1));
 
     try {
-      final data = await _airQualityService.fetchWeather(
+      final data = await airQualityService.fetchAirQuality(
         lat: lat,
         lng: lng,
         day: day,

@@ -1,12 +1,16 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:injectable/injectable.dart';
 import 'package:tm_2025_weather/models/weather/weather_data.dart';
 import 'package:tm_2025_weather/services/weather_service.dart';
 
 part 'weather_state.dart';
 
+@singleton
 class WeatherCubit extends Cubit<WeatherState> {
-  WeatherCubit() : super(WeatherInitial());
+  final WeatherService weatherService;
+
+  WeatherCubit({required this.weatherService}) : super(WeatherInitial());
 
   void fetchWeather({
     required String latString,
@@ -24,7 +28,7 @@ class WeatherCubit extends Cubit<WeatherState> {
       emit(WeatherLoading(progress: 66));
       await Future.delayed(const Duration(seconds: 1));
 
-      final data = await WeatherService().fetchWeather(lat: lat, lng: lng);
+      final data = await weatherService.fetchWeather(lat: lat, lng: lng);
       emit(WeatherLoading(progress: 99));
       await Future.delayed(const Duration(seconds: 1));
 

@@ -3,10 +3,12 @@ import 'dart:math';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
+import 'package:injectable/injectable.dart';
 import 'package:tm_2025_weather/models/config.dart';
 
 part 'config_state.dart';
 
+@singleton
 class ConfigCubit extends Cubit<ConfigState> {
   ConfigCubit() : super(ConfigLoaded(config: Config()));
 

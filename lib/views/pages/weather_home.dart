@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_it/get_it.dart';
 import 'package:tm_2025_weather/cubit/config_cubit.dart';
 import 'package:tm_2025_weather/cubit/weather_cubit.dart';
 import 'package:tm_2025_weather/views/widgets/coord_form_field.dart';
@@ -151,7 +152,7 @@ class _MainAppState extends State<WeatherHome> {
                     padding: const EdgeInsets.all(8.0),
                     child: ElevatedButton.icon(
                       onPressed: () {
-                        context.read<ConfigCubit>().randomizeColor();
+                        GetIt.instance<ConfigCubit>().randomizeColor();
                       },
                       icon: Icon(Icons.refresh),
                       label: Text('Randomize color'),
@@ -180,7 +181,7 @@ class _MainAppState extends State<WeatherHome> {
   }
 
   void reset() {
-    final weatherCubit = context.read<WeatherCubit>();
+    final weatherCubit = GetIt.instance<WeatherCubit>();
 
     weatherCubit.reset();
   }

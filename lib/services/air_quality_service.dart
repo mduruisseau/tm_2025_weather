@@ -1,29 +1,23 @@
-import 'dart:convert';
-
-import 'package:http/http.dart' as http;
+import 'package:dio/dio.dart';
+import 'package:injectable/injectable.dart';
 import 'package:tm_2025_weather/models/air_quality/air_quality_data.dart';
 
+@singleton
 class AirQualityService {
-  static final AirQualityService _instance = AirQualityService._internal();
+  final Dio dio;
 
-  factory AirQualityService() {
-    return _instance;
-  }
+  AirQualityService({required this.dio});
 
-  AirQualityService._internal();
-
-  Future<AirQualityData> fetchWeather({
+  Future<AirQualityData> fetchAirQuality({
     required double lat,
     required double lng,
     required String day,
   }) async {
-    final uri = Uri(
-      scheme: 'https',
-      host: 'air-quality-api.open-meteo.com',
-      path: 'v1/air-quality',
+    final response = await dio.get(
+      'https://air-quality-api.open-meteo.com/v1/air-quality',
       queryParameters: {
-        'latitude': lat.toString(),
-        'longitude': lng.toString(),
+        'latitude': lat,
+        'longitude': lng,
         'timezone': 'Europe/Berlin',
         'start_date': day,
         'end_date': day,
@@ -57,10 +51,8 @@ class AirQualityService {
       },
     );
 
-    final response = await http.get(uri);
-
     if (response.statusCode == 200) {
-      return AirQualityData.fromJson(jsonDecode(response.body));
+      return AirQualityData.fromJson(response.data);
     } else {
       print(response);
       throw Exception('Failed to load air quality');

@@ -8,11 +8,15 @@ environment:
 
 dependencies:
   bloc: ^9.1.0
+  dio: ^5.9.0
   equatable: ^2.0.7
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1
+  get_it: ^9.1.0
   http: ^1.5.0
+  injectable: ^2.6.0
+  injectable_generator: ^2.9.1
   intl: ^0.20.2
   json_annotation: ^4.9.0
   meta: ^1.16.0

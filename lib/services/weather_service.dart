@@ -1,28 +1,22 @@
-import 'dart:convert';
-
-import 'package:http/http.dart' as http;
+import 'package:dio/dio.dart';
+import 'package:injectable/injectable.dart';
 import 'package:tm_2025_weather/models/weather/weather_data.dart';
 
+@singleton
 class WeatherService {
-  static final WeatherService _instance = WeatherService._internal();
+  final Dio dio;
 
-  factory WeatherService() {
-    return _instance;
-  }
-
-  WeatherService._internal();
+  WeatherService({required this.dio});
 
   Future<WeatherData> fetchWeather({
     required double lat,
     required double lng,
   }) async {
-    final uri = Uri(
-      scheme: 'https',
-      host: 'api.open-meteo.com',
-      path: 'v1/forecast',
+    final response = await dio.get(
+      'https://api.open-meteo.com/v1/forecast',
       queryParameters: {
-        'latitude': lat.toString(),
-        'longitude': lng.toString(),
+        'latitude': lat,
+        'longitude': lng,
         'timezone': 'Europe/Berlin',
         'current': [
           'temperature_2m',
@@ -117,10 +111,8 @@ class WeatherService {
       },
     );
 
-    final response = await http.get(uri);
-
     if (response.statusCode == 200) {
-      return WeatherData.fromJson(jsonDecode(response.body));
+      return WeatherData.fromJson(response.data);
     } else {
       throw Exception('Failed to load weather');
     }
