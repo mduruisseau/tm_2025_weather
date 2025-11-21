@@ -282,8 +282,7 @@ class _AirQualitySection extends StatelessWidget {
             title: "Qualité de l'air",
             children: [Center(child: CircularProgressIndicator())],
           );
-        }
-        if (state is AirQualityError) {
+        } else if (state is AirQualityError) {
           return _DetailCard(
             title: "Qualité de l'air",
             children: [
@@ -295,8 +294,7 @@ class _AirQualitySection extends StatelessWidget {
               ),
             ],
           );
-        }
-        if (state is AirQualityLoaded) {
+        } else if (state is AirQualityLoaded) {
           final hours = state.airQualityData.hourly.toAirQualityHourList();
 
           return _DetailCard(

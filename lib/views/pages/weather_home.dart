@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tm_2025_weather/cubit/config_cubit.dart';
 import 'package:tm_2025_weather/cubit/weather_cubit.dart';
 import 'package:tm_2025_weather/views/widgets/coord_form_field.dart';
 import 'package:tm_2025_weather/views/widgets/error_widget.dart';
@@ -144,6 +145,16 @@ class _MainAppState extends State<WeatherHome> {
                       onPressed: reset,
                       icon: Icon(Icons.close),
                       label: Text('Retour'),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: ElevatedButton.icon(
+                      onPressed: () {
+                        context.read<ConfigCubit>().randomizeColor();
+                      },
+                      icon: Icon(Icons.refresh),
+                      label: Text('Randomize color'),
                     ),
                   ),
                 ],
