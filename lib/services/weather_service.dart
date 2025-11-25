@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:injectable/injectable.dart';
+import 'package:tm_2025_weather/core/constants/env_keys.dart';
 import 'package:tm_2025_weather/models/weather/weather_data.dart';
 
 @singleton
@@ -12,9 +14,13 @@ class WeatherService {
     required double lat,
     required double lng,
   }) async {
+    final baseUrl = dotenv.env[EnvKeys.weatherApiBaseUrl] ?? 'https://api.open-meteo.com/v1';
+    final apiKey = dotenv.env[EnvKeys.weatherApiKey];
+
     final response = await dio.get(
-      'https://api.open-meteo.com/v1/forecast',
+      '$baseUrl/forecast',
       queryParameters: {
+        'apikey': apiKey,
         'latitude': lat,
         'longitude': lng,
         'timezone': 'Europe/Berlin',

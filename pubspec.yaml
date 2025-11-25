@@ -1,6 +1,6 @@
 name: tm_2025_weather
 description: "A new Flutter project."
-publish_to: 'none'
+publish_to: "none"
 version: 0.1.0
 
 environment:
@@ -13,6 +13,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1
+  flutter_dotenv: ^6.0.0
   get_it: ^9.1.0
   http: ^1.5.0
   injectable: ^2.6.0
@@ -32,3 +33,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
+    - .env

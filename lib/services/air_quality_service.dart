@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:injectable/injectable.dart';
+import 'package:tm_2025_weather/core/constants/env_keys.dart';
 import 'package:tm_2025_weather/models/air_quality/air_quality_data.dart';
 
 @singleton
@@ -13,9 +15,13 @@ class AirQualityService {
     required double lng,
     required String day,
   }) async {
+    final baseUrl = dotenv.env[EnvKeys.airQualityApiBaseUrl] ?? 'https://air-quality-api.open-meteo.com/v1';
+    final apiKey = dotenv.env[EnvKeys.airQualityApiKey];
+
     final response = await dio.get(
-      'https://air-quality-api.open-meteo.com/v1/air-quality',
+      '$baseUrl/air-quality',
       queryParameters: {
+        'apikey': apiKey,
         'latitude': lat,
         'longitude': lng,
         'timezone': 'Europe/Berlin',
