@@ -2,19 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:tm_2025_weather/cubit/auth_cubit.dart';
-import 'package:tm_2025_weather/cubit/config_cubit.dart';
-import 'package:tm_2025_weather/cubit/weather_cubit.dart';
-import 'package:tm_2025_weather/di/injector.dart';
-import 'package:tm_2025_weather/views/pages/login_screen.dart';
-import 'package:tm_2025_weather/views/pages/weather_home.dart';
+import 'package:tm_2025_weather/core/di/injector.dart';
+import 'package:tm_2025_weather/core/presentation/cubit/config_cubit.dart';
+import 'package:tm_2025_weather/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:tm_2025_weather/features/auth/presentation/pages/login_screen.dart';
+import 'package:tm_2025_weather/features/weather/presentation/cubit/weather_cubit.dart';
+import 'package:tm_2025_weather/features/weather/presentation/pages/weather_home.dart';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 void main() async {
   await initializeDateFormatting('fr_FR', null);
-  await dotenv.load(fileName: ".env");
-  
+  await dotenv.load();
+
   const environment = String.fromEnvironment('ENV', defaultValue: 'dev');
   configureDependencies(environment);
 
